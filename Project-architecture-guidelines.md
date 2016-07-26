@@ -18,4 +18,4 @@ Preferred boolean prefixes
 
 
 
-Something like [this](https://github.com/planningcenter/react-patterns#computed-props) would be nice.
+Something like [this](https://github.com/planningcenter/react-patterns#computed-props) or [this](https://github.com/krasimir/react-in-patterns) would be nice.
