@@ -15,3 +15,7 @@ Preferred boolean prefixes
 - can
 
 ### Tests
+
+
+
+Something like [this](https://github.com/planningcenter/react-patterns#computed-props) would be nice.
