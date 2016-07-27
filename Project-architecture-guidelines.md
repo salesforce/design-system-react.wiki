@@ -8,6 +8,7 @@ _[proposed and under review]_
 - Use stateless components (basically a one fat-arrow functional component) if no life-cycle methods are needed.
 - Understand grandchild prop decorating such as in `MenuDropdown` and the example of creating custom trigger buttons which prevents the creation of new props such as `buttonClassName` and allows an existing component, `<Button>` to be decorated with props from its parent or grandparent while adding the flexibility of the developer to use all existing `<Button>` prop. In short, don't alias props for child components that already exist.
 - Please do not use mixins. If you need an external library, import it and use it as a library, please do not add implicit dependencies, that is "invisible methods", to the `this` namespace within a component.
+- Be careful with [rest operators](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/rest_parameters) when passively apply unnamed props to JSX nodes. This allows flexibility to the consuming developer, but is difficult to track. If rest operators should be used, be sure to deconstruct everyone that is actually need by the JSX nodes, so that the rest operator only handles "unknown props." In short, don't utilize any properties in the `...object` in the component. After using `const { active, className, ...other } = props;` do not go back to using this.prop.* anywhere in the render function.
 
 Preferred boolean prefixes
 - is
