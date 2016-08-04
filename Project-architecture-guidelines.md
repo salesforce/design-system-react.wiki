@@ -10,14 +10,9 @@ _[proposed and under review]_
 - Please do not use mixins. If you need an external library, import it and use it as a library, please do not add implicit dependencies, that is "invisible methods", to the `this` namespace within a component.
 - Be careful with [rest operators](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/rest_parameters) when passively applying unnamed and unknown props to JSX nodes. This concept allows flexibility to the consuming developer, but is difficult to track for maintainers. If rest operators should be used, be sure to deconstruct each one that is actually need by the JSX nodes, so that the rest operator only handles "unknown props." In short, don't utilize any properties in the `...props` object within the component. After using `const { active, className, ...other } = props;` do not go back to using this.prop.* anywhere in the render function.
 - Use the controlled/uncontrolled callback/prop pattern. This allows callbacks to change the props passed into the component. For instance, an `onModalClose` callback could change `isModalOpen` to `false`then it is ready to close the modal. For more detail and examples of this pattern, visit [DIMOC: Do It Myself or Callback](https://gist.github.com/jamesgpearce/53a6fc57677870f93248).
-
-Preferred boolean prefixes
-- is
-- has
-- can
+- if a prop is a boolean, please prefix with one of the following `is`, `has` or `can`
 
 ### Tests
-
 
 
 Something like [this](https://github.com/planningcenter/react-patterns#computed-props) or [this](https://github.com/krasimir/react-in-patterns) would be nice.
