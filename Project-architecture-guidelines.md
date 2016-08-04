@@ -188,6 +188,41 @@ If you need to disambiguate handlers, add additional information between
 handlers: `handleNameChange` and `handleAgeChange`. When you do this, ask
 yourself if you should be creating a new component.
 
+## classnames
+
+Use [classNames](https://www.npmjs.com/package/classnames) to manage conditional classes.
+
+```javascript
+// bad
+get classes () {
+  let classes = ['MyComponent'];
+
+  if (this.state.active) {
+    classes.push('MyComponent--active');
+  }
+
+  return classes.join(' ');
+}
+
+render () {
+  return <div className={this.classes} />;
+}
+```
+
+```javascript
+// good
+render () {
+  let classes = {
+    'MyComponent': true,
+    'MyComponent--active': this.state.active
+  };
+
+  return <div className={classnames(classes)} />;
+}
+```
+
+Read: [Class Name Manipulation](https://github.com/JedWatson/classnames/blob/master/README.md)
+
 from the [Planning Center](https://github.com/planningcenter/react-patterns)
 
 ### Tests
