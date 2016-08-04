@@ -14,14 +14,13 @@ _[proposed and under review]_
 
 ## Component Organization
 
-* class definition
-  * constructor
-    * event handlers
-  * 'component' lifecycle events
-  * getters
-  * render
-* defaultProps
-* proptypes
+* `createClass`
+  * display name
+  * prop types
+  * defaults and initial state
+  * life cycle methods
+  * sub-render methods
+  * primary render
 
 ```javascript
 const AppLauncherSection = React.createClass({
