@@ -97,6 +97,31 @@ const AppLauncherSection = React.createClass({
 });
 ```
 
+## Formatting Props
+
+Wrap props on newlines for exactly 2 or more.
+
+```html
+// bad
+<Person
+ firstName="Michael" />
+
+// good
+<Person firstName="Michael" />
+```
+
+```html
+// bad
+<Person firstName="Michael" lastName="Chan" occupation="Designer" favoriteFood="Drunken Noodles" />
+
+// good
+<Person
+ firstName="Michael"
+ lastName="Chan"
+ occupation="Designer"
+ favoriteFood="Drunken Noodles" />
+```
+
 ## Prefer Ternary to Sub-render
 
 Keep login inside the `render`.
