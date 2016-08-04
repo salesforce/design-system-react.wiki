@@ -14,6 +14,7 @@ _[proposed and under review]_
 - Add as many prop checking tests that will _only run in development_ as needed via `checkProp`. If the test can become an independent module and work in multiple components, add it to utilities.
 - Any text the user can see should be able to be set via a prop for internationalization.
 - [Props in getInitialState Is an Anti-Pattern](https://facebook.github.io/react/tips/props-in-getInitialState-as-anti-pattern.html)
+- Read [JSX Gotchas](https://facebook.github.io/react/docs/jsx-gotchas.html#html-entities)
 
 ## Component Organization
 
