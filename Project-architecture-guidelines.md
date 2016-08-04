@@ -13,6 +13,7 @@ _[proposed and under review]_
 - if a prop is a boolean, please prefix with one of the following `is`, `has` or `can`
 - Add as many prop checking tests that will _only run in development_ as needed via `checkProp`. If the test can become an independent module and work in multiple components, add it to utilities.
 - Any text the user can see should be able to be set via a prop for internationalization.
+- [Props in getInitialState Is an Anti-Pattern](https://facebook.github.io/react/tips/props-in-getInitialState-as-anti-pattern.html)
 
 ## Component Organization
 
