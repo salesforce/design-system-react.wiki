@@ -12,6 +12,7 @@ _[proposed and under review]_
 - Use the controlled/uncontrolled callback/prop pattern. A React component should either manage its own state, or expose a callback, so that its parent can--but never both. For instance, an `onModalClose` callback could change `isModalOpen` to `false` when it is ready to close the modal. For more detail and examples of this pattern, visit [DIMOC: Do It Myself or Callback](https://gist.github.com/jamesgpearce/53a6fc57677870f93248).
 - if a prop is a boolean, please prefix with one of the following `is`, `has` or `can`
 - Add as many prop checking tests that will _only run in development_ as needed via `checkProp`. If the test can become an independent module and work in multiple components, add it to utilities.
+- Any text the user can see should be able to be set via a prop for internationalization.
 
 ## Component Organization
 
