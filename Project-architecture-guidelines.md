@@ -41,6 +41,7 @@ render () {
   );
 }
 ```
+from the [Planning Center](https://github.com/planningcenter/react-patterns)
 
 ### Tests
 
