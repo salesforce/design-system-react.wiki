@@ -225,7 +225,7 @@ Read: [Class Name Manipulation](https://github.com/JedWatson/classnames/blob/mas
 
 from the [Planning Center](https://github.com/planningcenter/react-patterns)
 
-### Tests
-
+### Unit Tests
+_[coming soon]_
 
 Something like [this](https://github.com/planningcenter/react-patterns#computed-props) or [this](https://github.com/krasimir/react-in-patterns) would be nice.
