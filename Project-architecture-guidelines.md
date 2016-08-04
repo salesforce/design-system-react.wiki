@@ -153,6 +153,40 @@ render () {
   );
 }
 ```
+
+## Naming Handler Methods
+
+Name the handler methods after their triggering event.
+
+```javascript
+// bad
+punchABadger () { /*...*/ },
+
+render () {
+  return <div onClick={this.punchABadger} />;
+}
+```
+
+```javascript
+// good
+handleClick () { /*...*/ },
+
+render () {
+  return <div onClick={this.handleClick} />;
+}
+```
+
+Handler names should:
+
+- begin with `handle`
+- end with the name of the event they handle (eg, `Click`, `Change`)
+- be present-tense
+
+If you need to disambiguate handlers, add additional information between
+`handle` and the event name. For example, you can distinguish between `onChange`
+handlers: `handleNameChange` and `handleAgeChange`. When you do this, ask
+yourself if you should be creating a new component.
+
 from the [Planning Center](https://github.com/planningcenter/react-patterns)
 
 ### Tests
