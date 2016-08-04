@@ -12,6 +12,91 @@ _[proposed and under review]_
 - Use the controlled/uncontrolled callback/prop pattern. A React component should either manage its own state, or expose a callback, so that its parent can--but never both. For instance, an `onModalClose` callback could change `isModalOpen` to `false` when it is ready to close the modal. For more detail and examples of this pattern, visit [DIMOC: Do It Myself or Callback](https://gist.github.com/jamesgpearce/53a6fc57677870f93248).
 - if a prop is a boolean, please prefix with one of the following `is`, `has` or `can`
 
+## Component Organization
+
+* class definition
+  * constructor
+    * event handlers
+  * 'component' lifecycle events
+  * getters
+  * render
+* defaultProps
+* proptypes
+
+```javascript
+const AppLauncherSection = React.createClass({
+  displayName: EXTERNAL_CONSTANT,
+  propTypes: {
+    /**
+     * The title for this section of apps.
+     */
+    title: PropTypes.string.isRequired
+  },
+
+  getDefaultProps () {
+    return {
+      collapseSectionAssistiveText: 'Toggle visibility of section'
+    };
+  },
+
+  getInitialState () {
+    return {
+      isOpen: true
+    };
+  },
+
+  toggleOpen (event) {
+    this.setState({ isOpen: !this.state.isOpen });
+
+    if (isFunction(this.props.onToggleClick)) {
+      this.props.onToggleClick(event);
+    }
+  },
+
+  // render should be last
+  render () {
+    const isOpen = this.props.isOpen !== undefined ? this.props.isOpen : this.state.isOpen;
+    const iconIsOpenClass = isOpen ? 'slds-is-open' : 'slds-is-close';
+    const sectionIsOpenClass = isOpen ? 'slds-is-expanded' : 'slds-is-collapsed';
+
+    return (
+      <div className={classNames('slds-section', iconIsOpenClass)}>
+        <div className="slds-section__title">
+
+          {this.props.hasToggle || this.props.onToggleClick
+            ? <Button
+              assistiveText={this.props.collapseSectionAssistiveText}
+              iconName="switch"
+              onClick={this.toggleOpen}
+              className="slds-button--icon slds-m-right--small slds-is-open"
+              variant="icon"
+            />
+            : null
+          }
+          <h3>{this.props.title}</h3>
+        </div>
+        <div className="slds-section__content">
+          <ul className={classNames('slds-grid slds-grid--pull-padded slds-wrap', sectionIsOpenClass)}>
+            {React.Children.map(this.props.children, (child) => (
+              <li
+                className={classNames(
+                  'slds-col--padded slds-grow-none',
+                  child.props.size === 'small'
+                  ? 'slds-size--xx-small'
+                  : 'slds-size--1-of-1 slds-medium-size--1-of-3'
+                )}
+              >
+                {child}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    );
+  }
+});
+```
+
 ## Prefer Ternary to Sub-render
 
 Keep login inside the `render`.
