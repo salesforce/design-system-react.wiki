@@ -1,6 +1,6 @@
 _[proposed and under review]_
 
-### Concepts
+### Concepts and Best Practices
 - Familiarize yourself with concepts used in the rest of the library.
 - React component hierarchy doesn't always mean HTML render hierarchy.
 - Fix ESlint errors first. If a file is touched, please fix the ESlint errors. Sometimes special cases require an `eslint-disable` comment. Please use sparingly.
