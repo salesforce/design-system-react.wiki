@@ -102,7 +102,7 @@ const AppLauncherSection = React.createClass({
 
 ## Formatting Props
 
-Wrap props on newlines for exactly 2 or more.
+Wrap props on newlines for exactly 2 or more. Always list alphabetically.
 
 ```html
 // bad
