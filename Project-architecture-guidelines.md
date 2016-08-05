@@ -119,10 +119,10 @@ Wrap props on newlines for exactly 2 or more. Always list alphabetically.
 
 // good
 <Person
+ favoriteFood="Drunken Noodles"
  firstName="Michael"
  lastName="Chan"
- occupation="Designer"
- favoriteFood="Drunken Noodles" />
+ occupation="Designer" />
 ```
 
 ## Prefer Ternary to Sub-render
