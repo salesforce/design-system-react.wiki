@@ -2,7 +2,7 @@ _[proposed and under review]_
 
 ### Concepts and Best Practices
 - Familiarize yourself with concepts used in the rest of the library.
-- React component hierarchy doesn't always mean HTML render hierarchy.
+- React component hierarchy doesn't always mean HTML tag hierarchy. Sometimes children become the wrapping component.
 - Fix ESlint errors first. If a file is touched, please fix the ESlint errors. Sometimes special cases require an `eslint-disable` comment. Please use sparingly.
 - `createClass` is preferred over ES6 classical `extend` at this time.
 - Use stateless components (basically a one fat-arrow functional component) if no life-cycle methods are needed.
