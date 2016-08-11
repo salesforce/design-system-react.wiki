@@ -1,19 +1,20 @@
 _[proposed and under review]_
 
 ### Concepts and Best Practices
+- This library should include only components which have approved patterns in SLDS.
 - Familiarize yourself with concepts used in the rest of the library.
-- React component hierarchy doesn't always mean HTML tag hierarchy. Sometimes children become the wrapping component.
-- Fix ESlint errors first. If a file is touched, please fix the ESlint errors. Sometimes special cases require an `eslint-disable` comment. Please use sparingly.
-- `createClass` is preferred over ES6 classical `extend` at this time.
-- Use stateless components (basically a one fat-arrow functional component) if no life-cycle methods are needed.
-- Understand grandchild prop decorating such as in `MenuDropdown` and the example of creating custom trigger buttons which prevents the creation of new props such as `buttonClassName` and allows an existing component, `<Button>` to be decorated with props from its parent or grandparent while adding the flexibility of the developer to use all existing `<Button>` prop. In short, don't alias props for child components that already exist.
-- Please do not use mixins. If you need an external library, import it and use it as a library, please do not add implicit dependencies, that is "invisible methods", to the `this` namespace within a component.
+- If a file is touched that has outstanding ESlint errors, please fix the ESlint errors first (and in a separate commit). Sometimes special cases require an `eslint-disable` comment for a particular rule and/or line. Please use sparingly.
+- `React.createClass` is preferred over ES6 classes and `extend` at this time.
+- Prefer stateless components (basically a one fat-arrow functional component) unless you need state. Try not to use state.
+- Avoid mixins. Instead, import and use shared code and external libraries as libraries, or use higher-order components. Do not add external dependencies unless absolutely necessary. Consider the "total cost of ownership" of all dependencies.
 - Be careful with [rest operators](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/rest_parameters) when passively applying unnamed and unknown props to JSX nodes. This concept allows flexibility to the consuming developer, but is difficult to track for maintainers. If rest operators should be used, be sure to deconstruct each one that is actually needed by the JSX nodes, so that the rest operator only handles "unknown props." In short, don't utilize any properties in the `...props` object within the component. After using `const { active, className, ...other } = props;` do not go back to using this.prop.* anywhere in the render function.
-- Use the controlled/uncontrolled callback/prop pattern. A React component should either manage its own state, or expose a callback, so that its parent can--but never both. For instance, an `onModalClose` callback could change `isModalOpen` to `false` when it is ready to close the modal. For more detail and examples of this pattern, visit [DIMOC: Do It Myself or Callback](https://gist.github.com/jamesgpearce/53a6fc57677870f93248).
-- if a prop is a boolean, please prefix with `is` or `can` or suffix it with `-able`
+- Use the controlled/uncontrolled callback/prop pattern. By default, React components should be "controlled" - exposing a callback and expecting their parent to control them. If a component needs to ability to also manage its own state (be an "uncontrolled" component) in particular situations the parent should still be able to take over and make it controlled simply by passing in a value for the prop. For instance, an `onModalClose` callback could change `isModalOpen` to `false` when it is ready to close the modal. For more detail and examples of this pattern, visit [DIMOC: Do It Myself or Callback](https://gist.github.com/jamesgpearce/53a6fc57677870f93248).
+- If a prop is a boolean, please prefix with `is` or `can` or suffix it with `-able`. Never default a prop to `true`.
 - Add as many prop checking tests that will _only run in development_ as needed via `checkProp`. If the test can become an independent module and work in multiple components, add it to the `utilities` folder.
-- Any text the user can read should be able to be set via a prop for internationalization.
-- [Props in getInitialState Is an Anti-Pattern](https://facebook.github.io/react/tips/props-in-getInitialState-as-anti-pattern.html)
+- Any text the user can read (including a11y text for screenreaders) should be able to be set via a prop for internationalization.
+- React component hierarchy doesn't always mean HTML tag hierarchy. Sometimes children become the wrapping component.
+- Understand grandchild prop decorating such as in `MenuDropdown` and the example of creating custom trigger buttons which prevents the creation of new props such as `buttonClassName` and allows an existing component, `<Button>` to be decorated with props from its parent or grandparent while adding the flexibility of the developer to use all existing `<Button>` props. In short, don't alias props for child components that already exist.
+- [Props in getInitialState is an anti-pattern.](https://facebook.github.io/react/tips/props-in-getInitialState-as-anti-pattern.html)
 - Read [JSX Gotchas](https://facebook.github.io/react/docs/jsx-gotchas.html#html-entities)
 
 ## Component Organization
