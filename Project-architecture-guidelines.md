@@ -1,3 +1,5 @@
+This is out of date. Please refer to [CONTRIBUTING.md](https://github.com/salesforce-ux/design-system-react/blob/master/CONTRIBUTING.md)
+
 _[proposed and under review]_
 
 ### Concepts and Best Practices
